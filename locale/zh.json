@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "开机自启动",
-    "description": "启用时把 DeepSeek Harness 注册到当前用户的 Windows 登录自启动项（HKCU Run），禁用时移除该项。"
+    "description": "在「设置 → 开机自启动」里管理 DSH 自身的 Windows 登录自启动，并登记 DSH 启动后要分批拉起的其它程序。"
   }
 }

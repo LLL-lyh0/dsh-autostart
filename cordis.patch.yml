@@ -1,8 +1,15 @@
 # 开机自启动插件（Boot Auto-Start）
 #
-# 启用时把 DeepSeek Harness 可执行文件注册到当前用户的 Windows 登录自启动
-# （HKCU\Software\Microsoft\Windows\CurrentVersion\Run），关闭时移除该注册。
-# 切换由 Cordis 的插件启用/停用驱动：启用 → apply() 注册；停用 → 清理函数移除。
+# 两件事，都由同一份配置驱动（$DSH_HOME/storages/dsh-autostart/config.json）：
+#
+#  1. 把 DeepSeek Harness 注册到当前用户的 Windows 登录自启动
+#     （HKCU\Software\Microsoft\Windows\CurrentVersion\Run），可在面板里一键关掉；
+#     插件被停用/删除时也会移除该项。
+#  2. DSH 启动后，按「首个延迟 + 固定间隔」分批拉起用户在面板里登记的其它程序。
+#
+# 面板在「设置 → 开机自启动」（client.js 注册的 settings.section 条目），
+# Host 侧 HTTP 面是 /api/dsh-autostart/{state,settings,programs}。
+# 这里没有可调配置项：所有开关都属于运行期数据，放面板里改，不需要重启 DSH。
 - insert:
     - id: dsh-autostart
       name: 'dsh-autostart'

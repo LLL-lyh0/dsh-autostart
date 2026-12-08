@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Boot Auto-Start",
-    "description": "Registers DeepSeek Harness in the current user's Windows logon autostart (HKCU Run) when enabled, and removes the entry when disabled."
+    "description": "Manage DSH's own Windows logon auto-start and register extra programs to launch in batches after DSH starts, from Settings → Boot auto-start."
   }
 }

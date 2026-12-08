@@ -1,8 +1,8 @@
 {
   "name": "dsh-autostart",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "开机自启动：插件启用时把 DeepSeek Harness 注册到 Windows 登录自启动，禁用时移除。Registers DeepSeek Harness as a Windows logon autostart entry when the plugin is enabled, and removes it when disabled.",
+  "description": "开机自启动：在设置里管理 DSH 自身的 Windows 登录自启动，以及 DSH 启动后分批拉起的其它程序。Manages DSH's Windows logon auto-start and a staggered list of programs to launch after DSH starts.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -11,6 +11,7 @@
     "windows",
     "autostart",
     "startup",
+    "launcher",
     "开机自启动"
   ],
   "license": "MIT",
@@ -26,11 +27,13 @@
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -41,6 +44,18 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "peerDependencies": {
+    "react": "*"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
     }
   }
 }
